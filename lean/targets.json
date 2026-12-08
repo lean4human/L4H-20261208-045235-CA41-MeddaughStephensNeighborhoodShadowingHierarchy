@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045235-CA41-MeddaughStephensNeighborhoodShadowingHierarchy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which positive integers $N$ does a compact metric dynamical system have neighborhood $(N+1)$-shadowing and fail to have neighborhood $N$-shadowing? Establish the classification that every $N\\ge 1$ occurs. For each such $N$, exhibit a compact metric space $X$ and a continuous self-map $f:X\\to X$ with these two properties.",
+          "title": "Meddaugh–Stephens Question 5.1 on the neighborhood-shadowing hierarchy",
+          "value": "The classification determines that every finite increase in the number of allowed starting points can strictly enlarge the class of systems that trace pseudo-orbits with arbitrarily small initial diameter."
+        },
+        "zh": {
+          "statement": "对哪些正整数 $N$，存在具有邻域 $(N+1)$-跟踪性质且不具有邻域 $N$-跟踪性质的紧致度量动力系统？证明这一分级对每个 $N\\ge 1$ 都严格成立。也就是对每个这样的 $N$，给出一个具有上述两项性质的紧致度量空间 $X$ 及连续自映射 $f:X\\to X$。",
+          "title": "Meddaugh–Stephens 问题 5.1：动力系统的邻域跟踪分级",
+          "value": "这一分级表明，在要求跟踪集合初始直径可任意小时，每增加一个允许的初始点，都能严格扩大可跟踪伪轨道的动力系统类别。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Meddaugh",
+          "Elyssa Stephens"
+        ],
+        "locator": "arXiv:2509.04312v1, §5, Question 5.1. See §2 and Definition 2.1 for the forward-time definition.",
+        "path": "README.md",
+        "prior_credit": "Meddaugh and Stephens posed Question 5.1. Their §5 opening paragraph and Examples 3.4 and 3.6 give the first strict step, from one to two starting points. The full positive-integer classification follows from the lacunary progression subshifts proved in TrureTuring at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871. The fixed repository credits the construction to the Pro proposal and the Lean implementation to Codex. Priority relative to the full text of Stephens’s dissertation Local Variations of Shadowing remains unverified.",
+        "revision": "d47e70cf129cf5dba70ce000db4a85075e0bfea0",
+        "sha256": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815"
+      },
+      "state": "preparing",
+      "target_digest": "da0a2e7646ee5a51f9fcf7ad1c47aaf8ff9be9e9de01b5202bf8fc794c84b711"
+    }
+  }
 }
