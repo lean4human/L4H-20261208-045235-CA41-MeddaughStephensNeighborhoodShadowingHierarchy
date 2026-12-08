@@ -24,6 +24,30 @@
           "value": "这一分级表明，在要求跟踪集合初始直径可任意小时，每增加一个允许的初始点，都能严格扩大可跟踪伪轨道的动力系统类别。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 includes the first strict step. N = 2 includes the explicitly raised three-versus-two case. Both include time 0.",
+        "correspondence": {
+          "conclusion": "Every positive N is realized by a system separating the (N+1)-point property from the N-point property.",
+          "correspondence": "The frozen manuscript and Lean preserve all positive parameters, the compact continuous witnesses, and the order and strictness of the source inequalities.",
+          "definitions": "§2, Definition 2.1 fixes the initial finite set, strict diameter bound, and strict point-to-image distance at each time.",
+          "hypotheses": "N is positive, X is a compact metric space, and f is continuous. Forward pseudo-orbits are indexed by the nonnegative integers.",
+          "reviewer": "site-review-J5syyZkcDRJVGmFgYVmqsv42c0ARUov5EGn-fGpQ948",
+          "scope": "Question 5.1 asks about general dynamical systems. Question 5.2 asks for subshift witnesses. Questions 5.3 through 5.6 ask about quasi-finite type, language characterization and weak mixing.",
+          "source_statement": "Meddaugh and Stephens, Shadowing with small diameter sets of bounded cardinality, arXiv:2509.04312v1, §5 Question 5.1, https://arxiv.org/html/2509.04312v1#S5.Thmtheorem1."
+        },
+        "dependencies": "The frozen target uses Mathlib metric diameter, point-to-set distance, Finset and iteration. The proof uses lacunary_shadowing_hierarchy at TrureTuring commit 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+        "domains": "Positive natural levels, nonnegative natural times, and positive real tolerances and accuracies.",
+        "evidence": {
+          "audit_sha256": "662593ce4afea649f719ad44fb9aeb84a8858bd4d2e553516ae608864c1dd388",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1cfb9e05c092e72f2759d0a7607171fd841519775ec5fe5d4f2344df9b6af55"
+        },
+        "nonvacuity": "The empty space cannot witness a strict separation. The fixed upstream construction gives nonempty compact binary subshifts for all positive N.",
+        "preparer": "site-publication-d47e70cf129cf5dba70ce000db4a85075e0bfea0",
+        "reviewer": "site-review-J5syyZkcDRJVGmFgYVmqsv42c0ARUov5EGn-fGpQ948",
+        "source_sha256": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815",
+        "target_digest": "da0a2e7646ee5a51f9fcf7ad1c47aaf8ff9be9e9de01b5202bf8fc794c84b711"
+      },
       "source": {
         "authors": [
           "Jonathan Meddaugh",
@@ -35,7 +59,7 @@
         "revision": "d47e70cf129cf5dba70ce000db4a85075e0bfea0",
         "sha256": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da0a2e7646ee5a51f9fcf7ad1c47aaf8ff9be9e9de01b5202bf8fc794c84b711"
     }
   }
