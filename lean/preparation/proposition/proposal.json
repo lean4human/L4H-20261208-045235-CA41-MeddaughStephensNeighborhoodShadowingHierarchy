@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Establish the classification that every $N\\ge 1$ occurs.",
+      "id": "positive-level-classification",
+      "lean_fragment": "∀ N : ℕ, 1 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A dynamical system here is a compact metric space $X$ with a continuous self-map $f$.",
+      "id": "compact-metric-system",
+      "lean_fragment": "CompactSpace X ∧ ∃ f : X → X, Continuous f ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $d(f(x_i),x_{i+1})<\\delta$ for all $i$.",
+      "id": "forward-pseudo-orbit",
+      "lean_fragment": "(∀ i : ℕ, dist (f (x i)) (x (i + 1)) < δ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One set $A$ serves the whole pseudo-orbit.",
+      "id": "fixed-small-finite-set",
+      "lean_fragment": "∃ A : Finset X, A.Nonempty ∧ A.card ≤ N ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The point attaining the distance may vary with time.",
+      "id": "point-to-image-distance",
+      "lean_fragment": "∀ i : ℕ, Metric.infDist (x i) (f^[i] '' (A : Set X)) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have neighborhood $(N+1)$-shadowing and fail to have neighborhood $N$-shadowing?",
+      "id": "separation",
+      "lean_fragment": "HasNeighborhoodShadowing (N + 1) f ∧ ¬ HasNeighborhoodShadowing N f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d47e70cf129cf5dba70ce000db4a85075e0bfea0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target records the proposed full classification: for every positive N, some compact metric dynamical system has neighborhood (N+1)-shadowing and fails neighborhood N-shadowing.",
+      "credit": "Jonathan Meddaugh and Elyssa Stephens pose Question 5.1 in arXiv:2509.04312v1 and exhibit the first strict step. The fixed TrureTuring source credits the lacunary subshift construction to the Pro proposal and the Lean implementation to Codex.",
+      "motivation": "Requiring the finitely many tracing orbits to start arbitrarily close gives a hierarchy of dynamical properties. Question 5.1 asks which adjacent finite levels separate.",
+      "statement": "For which positive integers $N$ does a compact metric dynamical system have neighborhood $(N+1)$-shadowing and fail to have neighborhood $N$-shadowing? Establish the classification that every $N\\ge 1$ occurs. For each such $N$, exhibit a compact metric space $X$ and a continuous self-map $f:X\\to X$ with these two properties.",
+      "title": "Meddaugh–Stephens Question 5.1 on the neighborhood-shadowing hierarchy"
+    },
+    "zh": {
+      "contribution": "冻结命题给出完整分类所需的断言。对每个正整数 N，存在具有邻域 (N+1)-跟踪且缺少邻域 N-跟踪的紧致度量动力系统。",
+      "credit": "Jonathan Meddaugh 与 Elyssa Stephens 在 arXiv:2509.04312v1 提出问题 5.1，并给出一级到二级的严格分离。固定的 TrureTuring 文档将稀疏进程子移位构造归功于 Pro 提案，并将 Lean 实现归功于 Codex。",
+      "motivation": "有限条跟踪轨道须能从任意接近的点出发。问题 5.1 问这一条件下的哪些相邻有限级可以严格区分。",
+      "statement": "对哪些正整数 $N$，存在具有邻域 $(N+1)$-跟踪性质且不具有邻域 $N$-跟踪性质的紧致度量动力系统？证明这一分级对每个 $N\\ge 1$ 都严格成立。也就是对每个这样的 $N$，给出一个具有上述两项性质的紧致度量空间 $X$ 及连续自映射 $f:X\\to X$。",
+      "title": "Meddaugh–Stephens 问题 5.1：动力系统的邻域跟踪分级"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045235-CA41-MeddaughStephensNeighborhoodShadowingHierarchy",
+  "review_scope": {
+    "boundary_cases": "N = 1 includes the first strict step. N = 2 includes the explicitly raised three-versus-two case. Both include time 0.",
+    "correspondence": {
+      "conclusion": "Every positive N is realized by a system separating the (N+1)-point property from the N-point property.",
+      "correspondence": "The frozen manuscript and Lean preserve all positive parameters, the compact continuous witnesses, and the order and strictness of the source inequalities.",
+      "definitions": "§2, Definition 2.1 fixes the initial finite set, strict diameter bound, and strict point-to-image distance at each time.",
+      "hypotheses": "N is positive, X is a compact metric space, and f is continuous. Forward pseudo-orbits are indexed by the nonnegative integers.",
+      "reviewer": "site-review-J5syyZkcDRJVGmFgYVmqsv42c0ARUov5EGn-fGpQ948",
+      "scope": "Question 5.1 asks about general dynamical systems. Question 5.2 asks for subshift witnesses. Questions 5.3 through 5.6 ask about quasi-finite type, language characterization and weak mixing.",
+      "source_statement": "Meddaugh and Stephens, Shadowing with small diameter sets of bounded cardinality, arXiv:2509.04312v1, §5 Question 5.1, https://arxiv.org/html/2509.04312v1#S5.Thmtheorem1."
+    },
+    "dependencies": "The frozen target uses Mathlib metric diameter, point-to-set distance, Finset and iteration. The proof uses lacunary_shadowing_hierarchy at TrureTuring commit 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+    "domains": "Positive natural levels, nonnegative natural times, and positive real tolerances and accuracies.",
+    "nonvacuity": "The empty space cannot witness a strict separation. The fixed upstream construction gives nonempty compact binary subshifts for all positive N.",
+    "preparer": "site-publication-d47e70cf129cf5dba70ce000db4a85075e0bfea0",
+    "reviewer": "site-review-J5syyZkcDRJVGmFgYVmqsv42c0ARUov5EGn-fGpQ948",
+    "source_sha256": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815",
+    "target_digest": "da0a2e7646ee5a51f9fcf7ad1c47aaf8ff9be9e9de01b5202bf8fc794c84b711"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Meddaugh",
+      "Elyssa Stephens"
+    ],
+    "locator": "arXiv:2509.04312v1, §5, Question 5.1. See §2 and Definition 2.1 for the forward-time definition.",
+    "path": "README.md",
+    "prior_credit": "Meddaugh and Stephens posed Question 5.1. Their §5 opening paragraph and Examples 3.4 and 3.6 give the first strict step, from one to two starting points. The full positive-integer classification follows from the lacunary progression subshifts proved in TrureTuring at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871. The fixed repository credits the construction to the Pro proposal and the Lean implementation to Codex. Priority relative to the full text of Stephens’s dissertation Local Variations of Shadowing remains unverified.",
+    "revision": "d47e70cf129cf5dba70ce000db4a85075e0bfea0",
+    "sha256": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815"
+  },
+  "source_digest": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815",
+  "sources": {
+    "README.md": {
+      "sha256": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.MetricSpace.HausdorffDistance\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Logic.Function.Iterate\n\nopen Function\n\n/-- Neighborhood shadowing with one finite set of starting points. -/\ndef HasNeighborhoodShadowing {X : Type} [MetricSpace X]\n    (N : ℕ) (f : X → X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n    ∀ x : ℕ → X, (∀ i : ℕ, dist (f (x i)) (x (i + 1)) < δ) →\n      ∃ A : Finset X, A.Nonempty ∧ A.card ≤ N ∧\n        Metric.diam (A : Set X) < ε ∧\n        ∀ i : ℕ, Metric.infDist (x i) (f^[i] '' (A : Set X)) < ε\n\n/-- The proposed classification: every positive finite level is strict. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N →\n    ∃ (X : Type) (metric : MetricSpace X),\n      letI : MetricSpace X := metric\n      CompactSpace X ∧ ∃ f : X → X, Continuous f ∧\n        HasNeighborhoodShadowing (N + 1) f ∧ ¬ HasNeighborhoodShadowing N f\n",
+    "state": "preparing",
+    "target_digest": "da0a2e7646ee5a51f9fcf7ad1c47aaf8ff9be9e9de01b5202bf8fc794c84b711"
+  },
+  "target_id": "proposition"
+}

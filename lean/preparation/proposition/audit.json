@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 0 is outside the paper’s domain and N = 1 is included.",
+      "clause": "positive-level-classification",
+      "conclusion": "The answer encoded is the entire admissible set of levels, subject to proving each level occurs.",
+      "definitions": "Section 2 writes time as omega = N union {0}, and Definition 2.1 takes N in the positive integers.",
+      "dependencies": "arXiv:2509.04312v1 §2, Definition 2.1 and Question 5.1.",
+      "hypotheses": "1 ≤ N is the entire hypothesis on the separation parameter.",
+      "nonvacuity": "The paper exhibits the first strict step in Examples 3.4 and 3.6 and explicitly leaves the three-versus-two step open in §5.",
+      "quantifiers": "The candidate classification quantifies N first, allowing the system to depend on N.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed the classification in v1. The full positive classification is supplied by the fixed TrureTuring construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness can be noninvertible under the source definition. The fixed binary witnesses are nonempty and invertible.",
+      "clause": "compact-metric-system",
+      "conclusion": "The neighborhood properties concern the same f and the same distance.",
+      "definitions": "CompactSpace and Continuous use the topology from the chosen MetricSpace instance.",
+      "dependencies": "arXiv:2509.04312v1 §2 first paragraph.",
+      "hypotheses": "The witness has a compact metric space and a continuous self-map, as required in §2.",
+      "nonvacuity": "An empty space admits neighborhood shadowing at every level vacuously and therefore cannot satisfy the separation.",
+      "quantifiers": "For each N, the target chooses X, its metric, and a self-map f.",
+      "scope_and_credit": "Question 5.2 imposes a subshift witness. The general system formulation is Question 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The step from index 0 is included, and every later natural index is included.",
+      "clause": "forward-pseudo-orbit",
+      "conclusion": "The pseudo-orbit premise implies the existence of a tracing set at the prescribed accuracy.",
+      "definitions": "The sequence has type ℕ → X and each step is compared to f applied once.",
+      "dependencies": "arXiv:2509.04312v1 §2 first paragraph, pseudo-orbit paragraph and Definition 2.1.",
+      "hypotheses": "Both positivity requirements and the strict step-distance bound are explicit.",
+      "nonvacuity": "Each actual orbit of an initial point supplies a δ-pseudo-orbit for all positive δ.",
+      "quantifiers": "For every positive ε a single positive δ applies to every infinite forward δ-pseudo-orbit.",
+      "scope_and_credit": "Definition 2.1 uses forward time, including when a two-sided subshift supplies the state space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level one the nonempty finite set is a singleton, whose initial diameter is zero.",
+      "clause": "fixed-small-finite-set",
+      "conclusion": "The same A generates each iterated image f^[i]  (A : Set X).",
+      "definitions": "Finset codes a finite subset and A.card counts its distinct points. Metric.diam applies to its initial underlying set.",
+      "dependencies": "arXiv:2509.04312v1 Definition 2.1 and the set-distance convention in §2.",
+      "hypotheses": "The cardinality bound is nonstrict and the initial diameter bound is strict.",
+      "nonvacuity": "Finite distance to the tracing set entails it is nonempty under the paper’s distance convention.",
+      "quantifiers": "One set A is existentially selected after the pseudo-orbit and before all tracing time indices.",
+      "scope_and_credit": "The initial diameter requirement is part of the neighborhood property posed by Meddaugh and Stephens.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0, the image is A itself.",
+      "clause": "point-to-image-distance",
+      "conclusion": "Membership of a point within ε in the i-th image is equivalent to the strict infDist bound.",
+      "definitions": "A finite nonempty image of A attains its point-to-set infimum. Metric symmetry identifies the paper’s opposite distance order.",
+      "dependencies": "arXiv:2509.04312v1 Definition 2.1.",
+      "hypotheses": "A.Nonempty and finiteness of A guarantee a finite nonempty image even when f collapses points.",
+      "nonvacuity": "The nonempty image ensures the infimum has the intended point-to-set semantics.",
+      "quantifiers": "The error bound holds at every time, with an image point attaining the minimum at each time.",
+      "scope_and_credit": "The source requires a tracing set of whole orbits with a point selected for each time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 2 is the three-versus-two instance highlighted in §5.",
+      "clause": "separation",
+      "conclusion": "The target asserts strict separation for every admissible N, giving the full classification asked by Question 5.1.",
+      "definitions": "Both properties use the same fixed-set and small-initial-diameter predicate.",
+      "dependencies": "arXiv:2509.04312v1 Question 5.1 and §5 opening paragraph. TrureTuring 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871, lacunary_shadowing_hierarchy.",
+      "hypotheses": "Only N ≥ 1 is imposed on the level.",
+      "nonvacuity": "The fixed upstream theorem supplies nonempty compact witnesses and both bounds at every positive N.",
+      "quantifiers": "One system per level satisfies the upper property and the negation of the entire lower property.",
+      "scope_and_credit": "Meddaugh and Stephens established examples for N = 1 in v1. The fixed source attributes the lacunary construction to the Pro proposal and the Lean proof to Codex.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1cfb9e05c092e72f2759d0a7607171fd841519775ec5fe5d4f2344df9b6af55",
+  "repository": "lean4human/L4H-20261208-045235-CA41-MeddaughStephensNeighborhoodShadowingHierarchy",
+  "reviewer_operation": "site-review-J5syyZkcDRJVGmFgYVmqsv42c0ARUov5EGn-fGpQ948",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.1 quantifies the entire positive domain under Definition 2.1. Showing each positive level occurs fully answers the classification. The formalization preserves the ε–δ order, one fixed nonempty finite set for each pseudo-orbit, its initial diameter, and strict point-to-image distance at every time. The v1 §5 opening and Examples 3.4 and 3.6 cover the first strict step and leave the general classification open.",
+  "source_digest": "e579c2b8eb45abb770747ee5c2c66f482a280f3c300e2eb11983cd56c8cca815",
+  "target_id": "proposition"
+}
